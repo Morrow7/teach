@@ -5,11 +5,41 @@ import { useCartStore } from "@/stores/cart";
 const cart = useCartStore();
 
 const products = ref([
-    { id: 1, name: "无线键盘", price: 99, category: "数码", image: "https://picsum.photos/seed/keyboard/300/200" },
-    { id: 2, name: "无线鼠标", price: 59, category: "数码", image: "https://picsum.photos/seed/mouse/300/200" },
-    { id: 3, name: "显示器", price: 899, category: "数码", image: "https://picsum.photos/seed/monitor/300/200" },
-    { id: 4, name: "电脑包", price: 159, category: "配件", image: "https://picsum.photos/seed/bag/300/200" },
-    { id: 5, name: "台灯", price: 79, category: "家居", image: "https://picsum.photos/seed/lamp/300/200" },
+    {
+        id: 1,
+        name: "无线键盘",
+        price: 99,
+        category: "数码",
+        image: "https://picsum.photos/seed/keyboard/300/200",
+    },
+    {
+        id: 2,
+        name: "无线鼠标",
+        price: 59,
+        category: "数码",
+        image: "https://picsum.photos/seed/mouse/300/200",
+    },
+    {
+        id: 3,
+        name: "显示器",
+        price: 899,
+        category: "数码",
+        image: "https://picsum.photos/seed/monitor/300/200",
+    },
+    {
+        id: 4,
+        name: "电脑包",
+        price: 159,
+        category: "配件",
+        image: "https://picsum.photos/seed/bag/300/200",
+    },
+    {
+        id: 5,
+        name: "台灯",
+        price: 79,
+        category: "家居",
+        image: "https://picsum.photos/seed/lamp/300/200",
+    },
 ]);
 
 const keyword = ref("");
@@ -18,7 +48,9 @@ const filteredProducts = computed(() => {
     if (!keyword.value.trim()) return products.value;
     const k = keyword.value.toLowerCase();
     return products.value.filter(
-        (p) => p.name.toLowerCase().includes(k) || p.category.toLowerCase().includes(k)
+        (p) =>
+            p.name.toLowerCase().includes(k) ||
+            p.category.toLowerCase().includes(k),
     );
 });
 
@@ -29,12 +61,17 @@ function addToCart(product: { id: number; name: string; price: number }) {
 
 <template>
     <div class="products-page">
-        <!-- TODO: 筛选栏（分类、价格区间、排序） -->
         <div class="filter-bar">
-            <input v-model="keyword" type="text" placeholder="搜索商品名称或分类..." />
+            <input
+                v-model="keyword"
+                type="text"
+                placeholder="搜索商品名称或分类..."
+            />
         </div>
 
-        <p v-if="filteredProducts.length === 0" class="no-result">没有找到相关商品</p>
+        <p v-if="filteredProducts.length === 0" class="no-result">
+            没有找到相关商品
+        </p>
 
         <div class="grid">
             <div v-for="item in filteredProducts" :key="item.id" class="card">

@@ -8,11 +8,10 @@ const cart = useCartStore();
 <template>
     <header class="app-header">
         <div class="logo">
-            <RouterLink to="/">🛍️ 我的商城</RouterLink>
+            <RouterLink to="/"> 我的商城</RouterLink>
         </div>
 
         <nav class="nav-links">
-            <RouterLink to="/products">商品</RouterLink>
             <RouterLink to="/cart">
                 购物车
                 <span v-if="cart.totalCount > 0" class="badge">{{
@@ -57,13 +56,13 @@ const cart = useCartStore();
 }
 
 .nav-links a.router-link-active {
-    color: #ff6b6b;
+    color: skyblue;
     font-weight: 600;
 }
 
 .badge {
     display: inline-block;
-    background: #ff6b6b;
+    background: skyblue;
     color: #fff;
     font-size: 12px;
     padding: 0 6px;

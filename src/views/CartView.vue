@@ -12,7 +12,7 @@ function checkout() {
         alert("请先选择要结算的商品");
         return;
     }
-    // 把选中的商品复制到订单 store，并从购物车移除
+
     order.createOrder(cart.selectedItems);
     cart.selectedItems.forEach((item) => cart.removeItem(item.id));
     router.push("/order-confirm");
@@ -29,7 +29,6 @@ function checkout() {
         </div>
 
         <div v-else class="cart-body">
-            <!-- 表头 -->
             <div class="cart-header">
                 <label class="checkbox-wrap">
                     <input
@@ -46,7 +45,6 @@ function checkout() {
                 <span class="col-action">操作</span>
             </div>
 
-            <!-- 商品列表 -->
             <ul class="cart-list">
                 <li v-for="item in cart.items" :key="item.id" class="cart-item">
                     <input
@@ -57,9 +55,7 @@ function checkout() {
                     />
 
                     <div class="item-info">
-                        <div class="item-thumb">
-                            <!-- TODO: 商品缩略图 -->
-                        </div>
+                        <div class="item-thumb"></div>
                         <span class="item-name">{{ item.name }}</span>
                     </div>
 
@@ -93,7 +89,7 @@ function checkout() {
                 </li>
             </ul>
 
-            <!-- 结算栏 -->
+            >
             <div class="checkout-bar">
                 <label class="checkbox-wrap">
                     <input
@@ -133,11 +129,10 @@ function checkout() {
 .empty a {
     display: inline-block;
     margin-top: 16px;
-    color: #ff6b6b;
+    color: skyblue;
     text-decoration: none;
 }
 
-/* 表头 */
 .cart-header {
     display: grid;
     grid-template-columns: 40px 2fr 100px 120px 100px 80px;
@@ -149,7 +144,6 @@ function checkout() {
     font-size: 14px;
 }
 
-/* 列表 */
 .cart-list {
     list-style: none;
     padding: 0;
@@ -191,7 +185,7 @@ function checkout() {
 }
 
 .item-sub {
-    color: #ff6b6b;
+    color: skyblue;
     font-weight: bold;
 }
 
@@ -226,10 +220,9 @@ function checkout() {
 }
 
 .btn-del:hover {
-    color: #ff6b6b;
+    color: skyblue;
 }
 
-/* 结算栏 */
 .checkout-bar {
     margin-top: 16px;
     padding: 16px;
@@ -256,7 +249,7 @@ function checkout() {
 }
 
 .checkout-info strong {
-    color: #ff6b6b;
+    color: skyblue;
 }
 
 .checkout-info .price {
@@ -265,7 +258,7 @@ function checkout() {
 
 .btn-pay {
     padding: 10px 32px;
-    background: #ff6b6b;
+    background: skyblue;
     color: #fff;
     border: none;
     border-radius: 6px;
@@ -274,7 +267,7 @@ function checkout() {
 }
 
 .btn-pay:hover {
-    background: #ff5252;
+    background: skyblue;
 }
 
 .btn-pay:disabled {
